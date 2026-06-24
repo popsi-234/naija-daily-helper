@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap');
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-on-surface font-inter antialiased;
+    background-color: #111415;
+  }
+
+  ::selection {
+    @apply bg-primary text-on-primary;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-glass-bg backdrop-blur-md border border-white/10 rounded-xl;
+    background: rgba(22, 31, 48, 0.6);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+
+  .glass-card-hover:hover {
+    border-color: rgba(140, 248, 183, 0.3);
+    box-shadow: 0 0 20px rgba(112, 219, 157, 0.15);
+    transform: translateY(-4px);
+  }
+
+  .input-glow {
+    @apply bg-surface-container-low border border-white/10 rounded-xl px-md py-sm text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-sm bg-primary text-on-primary px-lg py-md rounded-xl font-bold text-sm active:scale-95 transition-all hover:brightness-110;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-sm bg-white/5 border border-white/20 text-on-surface px-lg py-md rounded-xl font-semibold text-sm hover:bg-white/10 transition-all active:scale-95;
+  }
+
+  .container-custom {
+    @apply max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop;
+  }
+
+  .section-padding {
+    @apply py-xl px-margin-mobile md:px-margin-desktop;
+  }
+
+  .heading-1 {
+    @apply font-inter text-headline-xl text-on-surface;
+  }
+
+  .heading-2 {
+    @apply font-inter text-headline-lg text-on-surface;
+  }
+
+  .heading-3 {
+    @apply font-inter text-headline-md text-on-surface;
+  }
+
+  .text-body {
+    @apply font-inter text-body-md text-on-surface-variant;
+  }
+
+  .label-mono {
+    @apply font-mono text-label-md uppercase tracking-widest;
+  }
+}
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #323536;
+    border-radius: 10px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #70db9d;
+  }
+
+  .animated-bg {
+    background: linear-gradient(-45deg, #0b1220, #111415, #00391f, #0b1220);
+    background-size: 400% 400%;
+    animation: gradientFlow 15s ease infinite;
+  }
+
+  @keyframes gradientFlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+}
